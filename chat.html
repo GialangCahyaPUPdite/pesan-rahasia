@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Dark Chat</title>
+    <style>
+      :root {
+        --bg-main: #0f172a;
+        --bg-card: #1e293b;
+        --accent: #10b981;
+        --text: #f8fafc;
+        --sidebar: #111827;
+      }
+      body {
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        margin: 0;
+        background: var(--bg-main);
+        color: var(--text);
+        overflow: hidden;
+      }
+
+      /* Login Page */
+      #login-page {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+      }
+      .login-box {
+        background: var(--bg-card);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        width: 320px;
+        border: 1px solid #334155;
+      }
+      input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        background: #0f172a;
+        border: 1px solid #334155;
+        border-radius: 6px;
+        color: white;
+        outline: none;
+        transition: 0.3s;
+      }
+      input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+      }
+      .btn-login {
+        width: 100%;
+        padding: 12px;
+        background: var(--accent);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+        margin-top: 10px;
+      }
+
+      /* Main Interface */
+      #main-app {
+        display: none;
+        height: 100vh;
+        flex-direction: column;
+      }
+      header {
+        background: var(--sidebar);
+        padding: 15px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #334155;
+      }
+
+      .container {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+      }
+
+      /* Sidebar - Hidden History by Default */
+      .sidebar {
+        width: 320px;
+        background: var(--sidebar);
+        border-right: 1px solid #334155;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .history-list {
+        flex: 1;
+        overflow-y: auto;
+        margin-top: 20px;
+      }
+      .contact-item {
+        padding: 12px;
+        background: #1e293b;
+        border-radius: 8px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: 0.2s;
+      }
+      .contact-item:hover {
+        border-color: var(--accent);
+        background: #2d3748;
+      }
+      .contact-item.active {
+        background: #064e3b;
+        border-color: var(--accent);
+      }
+
+      /* Chat Area */
+      .chat-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: #0b1120;
+      }
+      .chat-header {
+        background: #1e293b;
+        padding: 15px 25px;
+        font-weight: bold;
+        border-bottom: 1px solid #334155;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      #message-display {
+        flex: 1;
+        padding: 25px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      /* Bubbles */
+      .msg {
+        max-width: 70%;
+        padding: 12px 16px;
+        border-radius: 12px;
+        position: relative;
+        line-height: 1.5;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      }
+      .msg.sent {
+        align-self: flex-end;
+        background: #065f46;
+        border-bottom-right-radius: 2px;
+      }
+      .msg.received {
+        align-self: flex-start;
+        background: #1e293b;
+        border-bottom-left-radius: 2px;
+      }
+      .msg-meta {
+        font-size: 10px;
+        color: #94a3b8;
+        margin-top: 6px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+      }
+      .btn-delete {
+        color: #fb7185;
+        cursor: pointer;
+        border: none;
+        background: none;
+        padding: 0;
+        font-size: 10px;
+        opacity: 0.7;
+      }
+      .btn-delete:hover {
+        opacity: 1;
+      }
+
+      .input-group {
+        padding: 20px;
+        background: #1e293b;
+        display: flex;
+        gap: 12px;
+        border-top: 1px solid #334155;
+      }
+      .btn-send {
+        background: var(--accent);
+        color: white;
+        border: none;
+        padding: 0 25px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .empty-state {
+        text-align: center;
+        color: #64748b;
+        margin-top: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="login-page">
+      <div class="login-box">
+        <h2 style="margin-top: 0; text-align: center; color: var(--accent)">Secure Login</h2>
+        <input type="text" id="loginId" placeholder="ID Akun" />
+        <input type="password" id="loginPass" placeholder="Password" />
+        <button class="btn-login" onclick="handleLogin()">MASUK SISTEM</button>
+      </div>
+    </div>
+
+    <div id="main-app">
+      <header>
+        <div style="font-weight: bold">SISTEM CHAT RAHASIA</div>
+        <div id="user-display" style="color: var(--accent)"></div>
+        <button onclick="location.reload()" style="background: #fb7185; border: none; color: white; padding: 5px 15px; border-radius: 4px; cursor: pointer">Logout</button>
+      </header>
+
+      <div class="container">
+        <div class="sidebar">
+          <h4 style="margin: 0 0 10px 0">Cari ID Tujuan</h4>
+          <input type="text" id="targetIdInput" placeholder="Masukkan ID Berinteraksi..." />
+          <button class="btn-login" onclick="startNewChat()">MULAI CHAT</button>
+
+          <div class="history-list" id="contact-list"></div>
+        </div>
+
+        <div class="chat-area">
+          <div class="chat-header">
+            <span id="chat-with-label">Pilih atau Cari ID untuk memulai</span>
+            <span id="status-indicator" style="font-size: 12px; color: #64748b">Idle</span>
+          </div>
+          <div id="message-display">
+            <div class="empty-state">Belum ada pesan. Silakan cari ID di menu samping.</div>
+          </div>
+          <div class="input-group">
+            <input type="text" id="msgText" placeholder="Ketik pesan rahasia..." onkeypress="if (event.key === 'Enter') sendMessage();" />
+            <button class="btn-send" onclick="sendMessage()">KIRIM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const users = {
+        12659008: 'admin097',
+        17906482: 'admin736',
+        76087611: 'admin846',
+        93879021: 'admin823897',
+      };
+
+      let currentUserId = '';
+      let activeChatId = '';
+      let interactedIds = new Set(); // Menyimpan ID yang pernah diajak bicara
+
+      function handleLogin() {
+        const id = document.getElementById('loginId').value;
+        const pass = document.getElementById('loginPass').value;
+
+        if (users[id] && users[id] === pass) {
+          currentUserId = id;
+          document.getElementById('login-page').style.display = 'none';
+          document.getElementById('main-app').style.display = 'flex';
+          document.getElementById('user-display').innerText = 'Logged in as: ' + id;
+          loadInteractionHistory();
+        } else {
+          alert('ID ATAU PASSWORD SALAH!');
+        }
+      }
+
+      function startNewChat() {
+        const target = document.getElementById('targetIdInput').value;
+        if (users[target]) {
+          if (target === currentUserId) return alert('Anda tidak bisa chat dengan diri sendiri.');
+
+          activeChatId = target;
+          interactedIds.add(target);
+          saveInteractionHistory();
+
+          updateChatUI();
+          renderMessages();
+          renderContacts();
+          document.getElementById('targetIdInput').value = '';
+        } else {
+          alert('ID YANG MASUKAN SALAH ATAU TIDAK ADA');
+        }
+      }
+
+      function updateChatUI() {
+        document.getElementById('chat-with-label').innerText = 'Berbicara dengan: ' + activeChatId;
+        document.getElementById('status-indicator').innerText = 'Terhubung';
+        document.getElementById('status-indicator').style.color = '#10b981';
+      }
+
+      function sendMessage() {
+        const text = document.getElementById('msgText').value.trim();
+        if (!activeChatId || !text) return;
+
+        const messages = JSON.parse(localStorage.getItem('chat_data_dark') || '[]');
+        const newMsg = {
+          id: Date.now(),
+          from: currentUserId,
+          to: activeChatId,
+          text: text,
+          time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+        };
+
+        messages.push(newMsg);
+        localStorage.setItem('chat_data_dark', JSON.stringify(messages));
+        document.getElementById('msgText').value = '';
+
+        // Tambahkan ke riwayat jika belum ada
+        interactedIds.add(activeChatId);
+        saveInteractionHistory();
+        renderContacts();
+        renderMessages();
+      }
+
+      function renderMessages() {
+        const display = document.getElementById('message-display');
+        display.innerHTML = '';
+        const messages = JSON.parse(localStorage.getItem('chat_data_dark') || '[]');
+
+        const filtered = messages.filter((m) => (m.from === currentUserId && m.to === activeChatId) || (m.from === activeChatId && m.to === currentUserId));
+
+        if (filtered.length === 0) {
+          display.innerHTML = '<div class="empty-state">Mulai percakapan pertama Anda.</div>';
+          return;
+        }
+
+        filtered.forEach((m) => {
+          const isSent = m.from === currentUserId;
+          const div = document.createElement('div');
+          div.className = `msg ${isSent ? 'sent' : 'received'}`;
+          div.innerHTML = `
+                    <div>${m.text}</div>
+                    <div class="msg-meta">
+                        <span>${m.time}</span>
+                        ${isSent ? `<button class="btn-delete" onclick="deleteMsg(${m.id})">Hapus</button>` : ''}
+                    </div>
+                `;
+          display.appendChild(div);
+        });
+        display.scrollTop = display.scrollHeight;
+      }
+
+      function deleteMsg(msgId) {
+        let messages = JSON.parse(localStorage.getItem('chat_data_dark') || '[]');
+        messages = messages.filter((m) => m.id !== msgId);
+        localStorage.setItem('chat_data_dark', JSON.stringify(messages));
+        renderMessages();
+      }
+
+      // Logic Riwayat Kontak yang Interaktif
+      function renderContacts() {
+        const list = document.getElementById('contact-list');
+        list.innerHTML = interactedIds.size > 0 ? '<h4 style="margin:10px 0">Riwayat Interaksi</h4>' : '';
+
+        interactedIds.forEach((id) => {
+          const div = document.createElement('div');
+          div.className = `contact-item ${id === activeChatId ? 'active' : ''}`;
+          div.innerHTML = `<strong>ID: ${id}</strong><br><small style="color:#94a3b8">Klik untuk buka pesan</small>`;
+          div.onclick = () => {
+            activeChatId = id;
+            updateChatUI();
+            renderMessages();
+            renderContacts();
+          };
+          list.appendChild(div);
+        });
+      }
+
+      function saveInteractionHistory() {
+        localStorage.setItem(`history_${currentUserId}`, JSON.stringify(Array.from(interactedIds)));
+      }
+
+      function loadInteractionHistory() {
+        const saved = localStorage.getItem(`history_${currentUserId}`);
+        if (saved) {
+          interactedIds = new Set(JSON.parse(saved));
+          renderContacts();
+        }
+      }
+
+      // Sinkronisasi Tab
+      window.addEventListener('storage', () => {
+        if (activeChatId) renderMessages();
+        loadInteractionHistory();
+      });
+    </script>
+  </body>
+</html>
