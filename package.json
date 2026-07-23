@@ -1,0 +1,18 @@
+{
+  "name": "pesan-rahasia-main",
+  "version": "1.0.0",
+  "description": "Aplikasi chat rahasia berbasis web yang cepat, ringan, dan berjalan murni di sisi *frontend*. Aplikasi ini menggunakan antarmuka berdesain premium (*Dark Mode*) dan memanfaatkan penyimpanan lokal browser (`localStorage`) untuk menyimpan data pengguna dan riwayat percakapan.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.3"
+  }
+}

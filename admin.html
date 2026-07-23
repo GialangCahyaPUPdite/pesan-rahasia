@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Dark Chat - Admin</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="admin-body">
+    <!-- Login Page -->
+    <div id="login-page" class="login-page">
+      <div class="login-box">
+        <h2 style="margin-top: 0; text-align: center; color: var(--accent-admin)">Super User Login</h2>
+        <input type="text" id="adminId" class="login-input admin-input" placeholder="Admin ID" />
+        <input type="password" id="adminPass" class="login-input admin-input" placeholder="Admin Password" />
+        <button class="btn-primary-admin" onclick="handleAdminLogin()">MASUK DASHBOARD</button>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard">
+      <header>
+        <div style="font-weight: bold; color: var(--accent-admin)">ADMIN DASHBOARD - PESAN RAHASIA</div>
+        <button onclick="location.reload()" style="background: var(--danger); border: none; color: white; padding: 6px 15px; border-radius: 4px; cursor: pointer; font-weight: bold;">Logout</button>
+      </header>
+
+      <div class="admin-container">
+        
+        <div class="card card-admin">
+          <div class="card-header">Tambah Akun Baru</div>
+          <div class="form-row">
+            <input type="text" id="newUserId" class="login-input admin-input" placeholder="ID Akun Baru (ex: 889900)" />
+            <input type="text" id="newUserPass" class="login-input admin-input" placeholder="Password Baru" />
+            <button class="btn-primary-admin" style="width: auto; padding: 12px 25px; margin-top: 0;" onclick="addUser()">TAMBAH</button>
+          </div>
+        </div>
+
+        <div class="card card-admin">
+          <div class="card-header">Kelola Akun Terdaftar</div>
+          <table id="usersTable">
+            <thead>
+              <tr>
+                <th>ID Akun</th>
+                <th>Password</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="usersList">
+              <!-- Users will be populated here -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+  </body>
+</html>

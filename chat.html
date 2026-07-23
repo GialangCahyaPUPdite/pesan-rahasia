@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Secure Dark Chat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="chat-body">
+    <div id="login-page" class="login-page">
+      <div class="login-box">
+        <h2 style="margin-top: 0; text-align: center; color: var(--accent)">Secure Login</h2>
+        <input type="text" id="loginId" class="login-input" placeholder="ID Akun" />
+        <input type="password" id="loginPass" class="login-input" placeholder="Password" />
+        <button class="btn-login" onclick="handleLogin()">MASUK SISTEM</button>
+      </div>
+    </div>
+
+    <div id="main-app">
+      <header>
+        <div style="font-weight: bold">SISTEM CHAT RAHASIA</div>
+        <div id="user-display" style="color: var(--accent)"></div>
+        <button onclick="location.reload()" style="background: #fb7185; border: none; color: white; padding: 5px 15px; border-radius: 4px; cursor: pointer">Logout</button>
+      </header>
+
+      <div class="chat-container">
+        <div class="sidebar">
+          <h4 style="margin: 0 0 10px 0">Cari ID Tujuan</h4>
+          <input type="text" id="targetIdInput" class="login-input" placeholder="Masukkan ID Berinteraksi..." />
+          <button class="btn-login" onclick="startNewChat()">MULAI CHAT</button>
+
+          <div class="history-list" id="contact-list"></div>
+        </div>
+
+        <div class="chat-area">
+          <div class="chat-header">
+            <span id="chat-with-label">Pilih atau Cari ID untuk memulai</span>
+            <div>
+              <span id="e2ee-indicator" style="font-size: 11px; color: #f59e0b; margin-right: 10px; display: none;">🔒 E2E Encrypted</span>
+              <span id="status-indicator" style="font-size: 12px; color: #64748b">Idle</span>
+            </div>
+          </div>
+          <div id="message-display">
+            <div class="empty-state">Belum ada pesan. Silakan cari ID di menu samping.</div>
+          </div>
+          <div class="input-group">
+            <input type="text" id="msgText" placeholder="Ketik pesan rahasia..." onkeypress="if (event.key === 'Enter') sendMessage();" />
+            <button class="btn-send" onclick="sendMessage()">KIRIM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/chat.js"></script>
+  </body>
+</html>
